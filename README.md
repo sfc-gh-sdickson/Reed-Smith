@@ -12,7 +12,7 @@ A comprehensive data ontology designed for **Reed & Smith**, a Mergers & Acquisi
 
 ## Architecture
 
-![Domain Architecture](diagrams/domain-architecture.svg)
+![Domain Architecture](docs/diagrams/domain-architecture.svg)
 
 The ontology is organized around the **DEAL** table as the central hub, with six interconnected domains radiating outward:
 
