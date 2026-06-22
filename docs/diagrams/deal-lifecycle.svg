@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="phase1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#dbeafe;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#bfdbfe;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="phase2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#d1fae5;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#a7f3d0;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="phase3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fef3c7;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#fde68a;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="phase4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fce7f3;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#fbcfe8;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="phase5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ede9fe;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#ddd6fe;stop-opacity:1"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="550" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Reed &amp; Smith - M&amp;A Deal Lifecycle</text>
+  <text x="550" y="50" text-anchor="middle" font-size="11" fill="#64748b">From Engagement to Post-Merger Integration</text>
+
+  <!-- Phase 1: Origination -->
+  <rect x="20" y="70" width="200" height="380" rx="8" fill="url(#phase1)" stroke="#3b82f6" stroke-width="1.5" opacity="0.7"/>
+  <text x="120" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">PHASE 1: ORIGINATION</text>
+
+  <rect x="40" y="110" width="160" height="40" rx="5" fill="white" stroke="#3b82f6" stroke-width="1"/>
+  <text x="120" y="134" text-anchor="middle" font-size="10" fill="#1e293b">Conflict Check</text>
+
+  <rect x="40" y="170" width="160" height="40" rx="5" fill="white" stroke="#3b82f6" stroke-width="1"/>
+  <text x="120" y="194" text-anchor="middle" font-size="10" fill="#1e293b">Engagement Letter</text>
+
+  <rect x="40" y="230" width="160" height="40" rx="5" fill="white" stroke="#3b82f6" stroke-width="1"/>
+  <text x="120" y="254" text-anchor="middle" font-size="10" fill="#1e293b">NDA Execution</text>
+
+  <rect x="40" y="290" width="160" height="40" rx="5" fill="white" stroke="#3b82f6" stroke-width="1"/>
+  <text x="120" y="314" text-anchor="middle" font-size="10" fill="#1e293b">LOI / Term Sheet</text>
+
+  <!-- Arrows within phase 1 -->
+  <line x1="120" y1="150" x2="120" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="120" y1="210" x2="120" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="120" y1="270" x2="120" y2="290" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Tables used -->
+  <text x="120" y="360" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">Tables:</text>
+  <text x="120" y="375" text-anchor="middle" font-size="9" fill="#374151">DEAL (status: PROSPECTIVE)</text>
+  <text x="120" y="390" text-anchor="middle" font-size="9" fill="#374151">DEAL_MILESTONE</text>
+  <text x="120" y="405" text-anchor="middle" font-size="9" fill="#374151">DOCUMENT (NDA, LOI)</text>
+  <text x="120" y="420" text-anchor="middle" font-size="9" fill="#374151">DEAL_PARTY</text>
+  <text x="120" y="435" text-anchor="middle" font-size="9" fill="#374151">ACTIVITY_LOG</text>
+
+  <!-- Phase 2: Due Diligence -->
+  <rect x="240" y="70" width="200" height="380" rx="8" fill="url(#phase2)" stroke="#059669" stroke-width="1.5" opacity="0.7"/>
+  <text x="340" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">PHASE 2: DUE DILIGENCE</text>
+
+  <rect x="260" y="110" width="160" height="40" rx="5" fill="white" stroke="#059669" stroke-width="1"/>
+  <text x="340" y="134" text-anchor="middle" font-size="10" fill="#1e293b">DD Kickoff</text>
+
+  <rect x="260" y="170" width="160" height="40" rx="5" fill="white" stroke="#059669" stroke-width="1"/>
+  <text x="340" y="188" text-anchor="middle" font-size="10" fill="#1e293b">Workstream</text>
+  <text x="340" y="200" text-anchor="middle" font-size="9" fill="#64748b">Legal/Financial/Tax/IP</text>
+
+  <rect x="260" y="230" width="160" height="40" rx="5" fill="white" stroke="#059669" stroke-width="1"/>
+  <text x="340" y="254" text-anchor="middle" font-size="10" fill="#1e293b">Risk Assessment</text>
+
+  <rect x="260" y="290" width="160" height="40" rx="5" fill="white" stroke="#059669" stroke-width="1"/>
+  <text x="340" y="314" text-anchor="middle" font-size="10" fill="#1e293b">DD Report / Findings</text>
+
+  <line x1="340" y1="150" x2="340" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="210" x2="340" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="270" x2="340" y2="290" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="340" y="360" text-anchor="middle" font-size="9" font-weight="bold" fill="#047857">Tables:</text>
+  <text x="340" y="375" text-anchor="middle" font-size="9" fill="#374151">DUE_DILIGENCE</text>
+  <text x="340" y="390" text-anchor="middle" font-size="9" fill="#374151">RISK_REGISTER</text>
+  <text x="340" y="405" text-anchor="middle" font-size="9" fill="#374151">DOCUMENT (schedules)</text>
+  <text x="340" y="420" text-anchor="middle" font-size="9" fill="#374151">COMPLIANCE_OBLIGATION</text>
+
+  <!-- Phase 3: Negotiation & Signing -->
+  <rect x="460" y="70" width="200" height="380" rx="8" fill="url(#phase3)" stroke="#d97706" stroke-width="1.5" opacity="0.7"/>
+  <text x="560" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">PHASE 3: NEGOTIATION</text>
+
+  <rect x="480" y="110" width="160" height="40" rx="5" fill="white" stroke="#d97706" stroke-width="1"/>
+  <text x="560" y="134" text-anchor="middle" font-size="10" fill="#1e293b">Definitive Agreement</text>
+
+  <rect x="480" y="170" width="160" height="40" rx="5" fill="white" stroke="#d97706" stroke-width="1"/>
+  <text x="560" y="194" text-anchor="middle" font-size="10" fill="#1e293b">Disclosure Schedules</text>
+
+  <rect x="480" y="230" width="160" height="40" rx="5" fill="white" stroke="#d97706" stroke-width="1"/>
+  <text x="560" y="254" text-anchor="middle" font-size="10" fill="#1e293b">Board Approval</text>
+
+  <rect x="480" y="290" width="160" height="40" rx="5" fill="white" stroke="#d97706" stroke-width="1"/>
+  <text x="560" y="314" text-anchor="middle" font-size="10" fill="#1e293b">Signing</text>
+
+  <line x1="560" y1="150" x2="560" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="210" x2="560" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="270" x2="560" y2="290" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="560" y="360" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Tables:</text>
+  <text x="560" y="375" text-anchor="middle" font-size="9" fill="#374151">DOCUMENT (agreements)</text>
+  <text x="560" y="390" text-anchor="middle" font-size="9" fill="#374151">CLAUSE_LIBRARY</text>
+  <text x="560" y="405" text-anchor="middle" font-size="9" fill="#374151">DEAL (DEFINITIVE_AGREEMENT)</text>
+  <text x="560" y="420" text-anchor="middle" font-size="9" fill="#374151">DEAL_MILESTONE</text>
+
+  <!-- Phase 4: Regulatory & Closing -->
+  <rect x="680" y="70" width="200" height="380" rx="8" fill="url(#phase4)" stroke="#db2777" stroke-width="1.5" opacity="0.7"/>
+  <text x="780" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#9d174d">PHASE 4: CLOSING</text>
+
+  <rect x="700" y="110" width="160" height="40" rx="5" fill="white" stroke="#db2777" stroke-width="1"/>
+  <text x="780" y="134" text-anchor="middle" font-size="10" fill="#1e293b">Regulatory Filings</text>
+
+  <rect x="700" y="170" width="160" height="40" rx="5" fill="white" stroke="#db2777" stroke-width="1"/>
+  <text x="780" y="188" text-anchor="middle" font-size="10" fill="#1e293b">Waiting Periods</text>
+  <text x="780" y="200" text-anchor="middle" font-size="9" fill="#64748b">HSR / CFIUS / EU</text>
+
+  <rect x="700" y="230" width="160" height="40" rx="5" fill="white" stroke="#db2777" stroke-width="1"/>
+  <text x="780" y="254" text-anchor="middle" font-size="10" fill="#1e293b">Conditions Satisfied</text>
+
+  <rect x="700" y="290" width="160" height="40" rx="5" fill="white" stroke="#db2777" stroke-width="1"/>
+  <text x="780" y="314" text-anchor="middle" font-size="10" fill="#1e293b">Closing</text>
+
+  <line x1="780" y1="150" x2="780" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="780" y1="210" x2="780" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="780" y1="270" x2="780" y2="290" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="780" y="360" text-anchor="middle" font-size="9" font-weight="bold" fill="#9d174d">Tables:</text>
+  <text x="780" y="375" text-anchor="middle" font-size="9" fill="#374151">REGULATORY_FILING</text>
+  <text x="780" y="390" text-anchor="middle" font-size="9" fill="#374151">CLOSING_CONDITION</text>
+  <text x="780" y="405" text-anchor="middle" font-size="9" fill="#374151">DEAL (status: CLOSING)</text>
+  <text x="780" y="420" text-anchor="middle" font-size="9" fill="#374151">DOCUMENT (certificates)</text>
+
+  <!-- Phase 5: Post-Merger -->
+  <rect x="900" y="70" width="180" height="380" rx="8" fill="url(#phase5)" stroke="#7c3aed" stroke-width="1.5" opacity="0.7"/>
+  <text x="990" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">PHASE 5: PMI</text>
+
+  <rect x="915" y="110" width="150" height="40" rx="5" fill="white" stroke="#7c3aed" stroke-width="1"/>
+  <text x="990" y="134" text-anchor="middle" font-size="10" fill="#1e293b">Entity Restructuring</text>
+
+  <rect x="915" y="170" width="150" height="40" rx="5" fill="white" stroke="#7c3aed" stroke-width="1"/>
+  <text x="990" y="194" text-anchor="middle" font-size="10" fill="#1e293b">Contract Assignment</text>
+
+  <rect x="915" y="230" width="150" height="40" rx="5" fill="white" stroke="#7c3aed" stroke-width="1"/>
+  <text x="990" y="254" text-anchor="middle" font-size="10" fill="#1e293b">Regulatory Notices</text>
+
+  <rect x="915" y="290" width="150" height="40" rx="5" fill="white" stroke="#7c3aed" stroke-width="1"/>
+  <text x="990" y="314" text-anchor="middle" font-size="10" fill="#1e293b">Integration Complete</text>
+
+  <line x1="990" y1="150" x2="990" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="990" y1="210" x2="990" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="990" y1="270" x2="990" y2="290" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="990" y="360" text-anchor="middle" font-size="9" font-weight="bold" fill="#5b21b6">Tables:</text>
+  <text x="990" y="375" text-anchor="middle" font-size="9" fill="#374151">POST_MERGER_INTEGRATION</text>
+  <text x="990" y="390" text-anchor="middle" font-size="9" fill="#374151">ENTITY (status updates)</text>
+  <text x="990" y="405" text-anchor="middle" font-size="9" fill="#374151">ENTITY_RELATIONSHIP</text>
+  <text x="990" y="420" text-anchor="middle" font-size="9" fill="#374151">COMPLIANCE_OBLIGATION</text>
+
+  <!-- Phase connecting arrows -->
+  <line x1="200" y1="310" x2="260" y2="310" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="420" y1="310" x2="480" y2="310" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="640" y1="310" x2="700" y2="310" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="860" y1="310" x2="915" y2="310" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Timeline bar -->
+  <rect x="20" y="465" width="1060" height="25" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="20" y="465" width="212" height="25" rx="12" fill="#3b82f6" opacity="0.3"/>
+  <rect x="232" y="465" width="212" height="25" fill="#059669" opacity="0.3"/>
+  <rect x="444" y="465" width="212" height="25" fill="#d97706" opacity="0.3"/>
+  <rect x="656" y="465" width="212" height="25" fill="#db2777" opacity="0.3"/>
+  <rect x="868" y="465" width="212" height="25" rx="12" fill="#7c3aed" opacity="0.3"/>
+  <text x="126" y="482" text-anchor="middle" font-size="9" fill="#1e293b">2-4 weeks</text>
+  <text x="338" y="482" text-anchor="middle" font-size="9" fill="#1e293b">4-12 weeks</text>
+  <text x="550" y="482" text-anchor="middle" font-size="9" fill="#1e293b">4-8 weeks</text>
+  <text x="762" y="482" text-anchor="middle" font-size="9" fill="#1e293b">4-24 weeks</text>
+  <text x="974" y="482" text-anchor="middle" font-size="9" fill="#1e293b">3-18 months</text>
+</svg>

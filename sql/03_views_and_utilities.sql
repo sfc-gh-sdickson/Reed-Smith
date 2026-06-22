@@ -1,0 +1,183 @@
+-- ============================================================================
+-- REED & SMITH M&A LEGAL ONTOLOGY
+-- Utility Queries & Views
+-- ============================================================================
+
+-- ============================================================================
+-- SECTION 1: ANALYTICAL VIEWS
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- Active Deal Dashboard View
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW MYDATABASE.REED_SMITH_ONTOLOGY.V_ACTIVE_DEALS AS
+SELECT 
+    d.DEAL_ID,
+    d.DEAL_NAME,
+    d.DEAL_CODE,
+    d.DEAL_TYPE,
+    d.DEAL_STATUS,
+    a.LEGAL_NAME AS ACQUIRER_NAME,
+    t.LEGAL_NAME AS TARGET_NAME,
+    d.DEAL_VALUE,
+    d.DEAL_CURRENCY,
+    d.CONSIDERATION_TYPE,
+    d.ENGAGEMENT_DATE,
+    d.EXPECTED_CLOSE_DATE,
+    d.LEAD_PARTNER,
+    d.CROSS_BORDER,
+    d.SHARIA_COMPLIANT,
+    d.SHARIA_STRUCTURE,
+    DATEDIFF('day', d.ENGAGEMENT_DATE, COALESCE(d.ACTUAL_CLOSE_DATE, CURRENT_DATE())) AS DAYS_IN_PROGRESS,
+    d.CONFLICT_CHECK_STATUS
+FROM MYDATABASE.REED_SMITH_ONTOLOGY.DEAL d
+JOIN MYDATABASE.REED_SMITH_ONTOLOGY.ENTITY a ON d.ACQUIRER_ENTITY_ID = a.ENTITY_ID
+JOIN MYDATABASE.REED_SMITH_ONTOLOGY.ENTITY t ON d.TARGET_ENTITY_ID = t.ENTITY_ID
+WHERE d.DEAL_STATUS NOT IN ('CLOSED', 'TERMINATED', 'ABANDONED');
+
+-- ----------------------------------------------------------------------------
+-- Deal Risk Summary View
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW MYDATABASE.REED_SMITH_ONTOLOGY.V_DEAL_RISK_SUMMARY AS
+SELECT 
+    d.DEAL_ID,
+    d.DEAL_NAME,
+    d.DEAL_CODE,
+    COUNT(rr.RISK_ID) AS TOTAL_RISKS,
+    SUM(CASE WHEN rr.IMPACT IN ('CRITICAL', 'HIGH') THEN 1 ELSE 0 END) AS HIGH_IMPACT_RISKS,
+    SUM(CASE WHEN rr.DEAL_IMPACT = 'DEAL_BREAKER' THEN 1 ELSE 0 END) AS DEAL_BREAKER_RISKS,
+    SUM(rr.FINANCIAL_EXPOSURE) AS TOTAL_FINANCIAL_EXPOSURE,
+    MAX(rr.RISK_SCORE) AS MAX_RISK_SCORE,
+    AVG(rr.RISK_SCORE) AS AVG_RISK_SCORE
+FROM MYDATABASE.REED_SMITH_ONTOLOGY.DEAL d
+LEFT JOIN MYDATABASE.REED_SMITH_ONTOLOGY.RISK_REGISTER rr ON d.DEAL_ID = rr.DEAL_ID
+GROUP BY d.DEAL_ID, d.DEAL_NAME, d.DEAL_CODE;
+
+-- ----------------------------------------------------------------------------
+-- Due Diligence Progress View
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW MYDATABASE.REED_SMITH_ONTOLOGY.V_DD_PROGRESS AS
+SELECT 
+    d.DEAL_ID,
+    d.DEAL_NAME,
+    dd.DD_CATEGORY,
+    dd.DD_SUBCATEGORY,
+    dd.STATUS,
+    dd.PRIORITY,
+    dd.RISK_LEVEL,
+    dd.WORKSTREAM_LEAD,
+    dd.START_DATE,
+    dd.TARGET_COMPLETION,
+    dd.ACTUAL_COMPLETION,
+    CASE 
+        WHEN dd.STATUS = 'COMPLETE' THEN 100
+        WHEN dd.STATUS = 'REVIEW' THEN 80
+        WHEN dd.STATUS = 'IN_PROGRESS' THEN 50
+        WHEN dd.STATUS = 'NOT_STARTED' THEN 0
+        ELSE 0
+    END AS ESTIMATED_PCT_COMPLETE,
+    dd.REMEDIATION_REQUIRED,
+    dd.FINDINGS_SUMMARY
+FROM MYDATABASE.REED_SMITH_ONTOLOGY.DEAL d
+JOIN MYDATABASE.REED_SMITH_ONTOLOGY.DUE_DILIGENCE dd ON d.DEAL_ID = dd.DEAL_ID;
+
+-- ----------------------------------------------------------------------------
+-- Regulatory Filing Tracker View
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW MYDATABASE.REED_SMITH_ONTOLOGY.V_REGULATORY_TRACKER AS
+SELECT 
+    d.DEAL_NAME,
+    d.DEAL_CODE,
+    rf.REGULATORY_BODY,
+    rf.FILING_TYPE,
+    rf.FILING_STATUS,
+    rf.FILING_DATE,
+    rf.WAITING_PERIOD_EXPIRY,
+    rf.DEADLINE,
+    rf.PRIORITY,
+    rf.ASSIGNED_ATTORNEY,
+    rf.EXTERNAL_COUNSEL,
+    rf.FILING_FEE,
+    CASE 
+        WHEN rf.FILING_STATUS IN ('APPROVED', 'CONDITIONALLY_APPROVED') THEN 'COMPLETE'
+        WHEN rf.DEADLINE < CURRENT_DATE() AND rf.FILING_STATUS = 'PREPARING' THEN 'OVERDUE'
+        WHEN rf.DEADLINE <= DATEADD('day', 14, CURRENT_DATE()) THEN 'DUE_SOON'
+        ELSE 'ON_TRACK'
+    END AS URGENCY_FLAG
+FROM MYDATABASE.REED_SMITH_ONTOLOGY.DEAL d
+JOIN MYDATABASE.REED_SMITH_ONTOLOGY.REGULATORY_FILING rf ON d.DEAL_ID = rf.DEAL_ID;
+
+-- ----------------------------------------------------------------------------
+-- Corporate Hierarchy View (Flattened)
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW MYDATABASE.REED_SMITH_ONTOLOGY.V_CORPORATE_HIERARCHY AS
+WITH RECURSIVE HIERARCHY AS (
+    SELECT 
+        ENTITY_ID, 
+        LEGAL_NAME, 
+        ENTITY_TYPE,
+        PARENT_ENTITY_ID, 
+        LEGAL_NAME AS ROOT_ENTITY,
+        1 AS DEPTH,
+        LEGAL_NAME AS PATH
+    FROM MYDATABASE.REED_SMITH_ONTOLOGY.ENTITY
+    WHERE PARENT_ENTITY_ID IS NULL
+    
+    UNION ALL
+    
+    SELECT 
+        e.ENTITY_ID, 
+        e.LEGAL_NAME, 
+        e.ENTITY_TYPE,
+        e.PARENT_ENTITY_ID, 
+        h.ROOT_ENTITY,
+        h.DEPTH + 1,
+        h.PATH || ' > ' || e.LEGAL_NAME
+    FROM MYDATABASE.REED_SMITH_ONTOLOGY.ENTITY e
+    JOIN HIERARCHY h ON e.PARENT_ENTITY_ID = h.ENTITY_ID
+)
+SELECT * FROM HIERARCHY;
+
+-- ----------------------------------------------------------------------------
+-- Billing Summary View
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW MYDATABASE.REED_SMITH_ONTOLOGY.V_BILLING_SUMMARY AS
+SELECT 
+    d.DEAL_NAME,
+    d.DEAL_CODE,
+    al.MATTER_CODE,
+    al.CREATED_BY AS ATTORNEY,
+    COUNT(al.ACTIVITY_ID) AS TOTAL_ACTIVITIES,
+    SUM(al.DURATION_MINUTES) AS TOTAL_MINUTES,
+    ROUND(SUM(al.DURATION_MINUTES) / 60.0, 1) AS TOTAL_HOURS,
+    SUM(CASE WHEN al.BILLABLE THEN al.BILLING_AMOUNT ELSE 0 END) AS TOTAL_BILLED,
+    SUM(CASE WHEN al.PRIVILEGED THEN 1 ELSE 0 END) AS PRIVILEGED_ACTIVITIES,
+    SUM(CASE WHEN al.WORK_PRODUCT THEN 1 ELSE 0 END) AS WORK_PRODUCT_ACTIVITIES
+FROM MYDATABASE.REED_SMITH_ONTOLOGY.ACTIVITY_LOG al
+JOIN MYDATABASE.REED_SMITH_ONTOLOGY.DEAL d ON al.DEAL_ID = d.DEAL_ID
+WHERE al.BILLABLE = TRUE
+GROUP BY d.DEAL_NAME, d.DEAL_CODE, al.MATTER_CODE, al.CREATED_BY;
+
+-- ----------------------------------------------------------------------------
+-- Closing Readiness View
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW MYDATABASE.REED_SMITH_ONTOLOGY.V_CLOSING_READINESS AS
+SELECT 
+    d.DEAL_ID,
+    d.DEAL_NAME,
+    d.DEAL_CODE,
+    d.EXPECTED_CLOSE_DATE,
+    COUNT(cc.CONDITION_ID) AS TOTAL_CONDITIONS,
+    SUM(CASE WHEN cc.STATUS = 'SATISFIED' THEN 1 ELSE 0 END) AS SATISFIED,
+    SUM(CASE WHEN cc.STATUS = 'WAIVED' THEN 1 ELSE 0 END) AS WAIVED,
+    SUM(CASE WHEN cc.STATUS = 'OUTSTANDING' THEN 1 ELSE 0 END) AS OUTSTANDING,
+    SUM(CASE WHEN cc.STATUS = 'FAILED' THEN 1 ELSE 0 END) AS FAILED,
+    ROUND(
+        (SUM(CASE WHEN cc.STATUS IN ('SATISFIED', 'WAIVED') THEN 1 ELSE 0 END) * 100.0) 
+        / NULLIF(COUNT(cc.CONDITION_ID), 0), 1
+    ) AS READINESS_PCT,
+    SUM(CASE WHEN cc.MATERIAL AND cc.STATUS = 'OUTSTANDING' THEN 1 ELSE 0 END) AS MATERIAL_OUTSTANDING
+FROM MYDATABASE.REED_SMITH_ONTOLOGY.DEAL d
+LEFT JOIN MYDATABASE.REED_SMITH_ONTOLOGY.CLOSING_CONDITION cc ON d.DEAL_ID = cc.DEAL_ID
+WHERE d.DEAL_STATUS NOT IN ('CLOSED', 'TERMINATED', 'ABANDONED')
+GROUP BY d.DEAL_ID, d.DEAL_NAME, d.DEAL_CODE, d.EXPECTED_CLOSE_DATE;
