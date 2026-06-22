@@ -29,13 +29,13 @@ The ontology is organized around the **DEAL** table as the central hub, with six
 
 ## Entity-Relationship Diagram
 
-![ER Diagram](diagrams/entity-relationship.svg)
+![ER Diagram](docs/diagrams/entity-relationship.svg)
 
 ---
 
 ## Deal Lifecycle
 
-![Deal Lifecycle](diagrams/deal-lifecycle.svg)
+![Deal Lifecycle](docs/diagrams/deal-lifecycle.svg)
 
 ---
 
